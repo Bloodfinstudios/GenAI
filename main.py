@@ -1,32 +1,43 @@
 import os
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
+import argparse 
 
 def main():
     print("Hello from genai!")
     
-    # 1. Load the .env file first
+    #  Load the .env file 
     load_dotenv()
     
-    # 2. Grab the key from the environment
+    #  Grab the key from the environment
     api_key = os.environ.get("GEMINI_API_KEY")
     
-    # 3. Check if it exists BEFORE using it
+    #  Check if it exists BEFORE using it
     if api_key is None:
         raise RuntimeError("GEMINI_API_KEY not detected in .env file or environment")
 
-    # 4. Initialize the client using the variable defined above
+    #  Initialize the client using the variable defined above
     client = genai.Client(api_key=api_key)
+        
+    # This is to handel command line arguments
+    parser = argparse.ArgumentParser(description="Chatbot")
+    parser.add_argument("user_prompt", type=str, help="User prompt")
+    args = parser.parse_args()
 
-    # 5. Generate content (Note: fixed 'responce' typo)
+    messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
+
+    #  Generate content (Note: fixed 'responce' typo)
     response = client.models.generate_content(
         model='gemini-2.5-flash', 
-        contents='Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum.'
+        contents=messages 
     )
 
+    #check to make sure the API is responding
     if response.usage_metadata == None:
         raise RuntimeError("API failure") 
 
+    # Prints data to the screen
     print("Prompt tokens:", response.usage_metadata.prompt_token_count)
     print("Response tokens:", response.usage_metadata.candidates_token_count)
     print(response.text)
