@@ -23,7 +23,9 @@ def main():
     # This is to handel command line arguments
     parser = argparse.ArgumentParser(description="Chatbot")
     parser.add_argument("user_prompt", type=str, help="User prompt")
+    parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
     args = parser.parse_args()
+    
 
     messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
 
@@ -38,9 +40,14 @@ def main():
         raise RuntimeError("API failure") 
 
     # Prints data to the screen
-    print("Prompt tokens:", response.usage_metadata.prompt_token_count)
-    print("Response tokens:", response.usage_metadata.candidates_token_count)
-    print(response.text)
+    if args.verbose:
+        print("User prompt:", args.user_prompt)
+        print("Prompt tokens:", response.usage_metadata.prompt_token_count)
+        print("Response tokens:", response.usage_metadata.candidates_token_count)
+        print(response.text)
+
+    else:
+        print(response.text)
 
 if __name__ == "__main__":
     main()
