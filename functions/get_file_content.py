@@ -15,7 +15,7 @@ def get_file_content(working_directory, file_path):
         if not os.path.isfile(target_dir):
             return f'Error: File not found or is not a regular file: "{file_path}"'
 
-        with open(ta, "r") as f:
+        with open(target_dir, "r") as f:
             file_content_string = f.read(MAX_CHARS)
             if f.read(1):
                 file_content_string += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
