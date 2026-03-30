@@ -1,4 +1,5 @@
 import os
+from google.genai import types
 
 def write_file(working_directory, file_path, content):
    
@@ -22,4 +23,24 @@ def write_file(working_directory, file_path, content):
 
     except Exception as e: 
         return f"Error: {e}"
+
+# This allows the AI to write or overwrite a file
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Allows the Ai to write or overwrite to a file",
+    parameters=types.Schema(
+       type=types.Type.OBJECT,
+       properties={
+           "file_path": types.Schema( 
+               type=types.Type.STRING,
+               description="Checks the file_path",
+           ),
+               "content": types.Schema(
+                   type=types.Type.STRING,
+                   description="Allows the Ai to read the content file"
+            ),
+        },
+       required=["file_path", "content"],
+    ),
+)
 

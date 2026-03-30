@@ -1,6 +1,8 @@
 import os
 from config import MAX_CHARS
+from google.genai import types
 
+# This allows the Ai to read the working directly and get info stored in files
 def get_file_content(working_directory, file_path):
 
     try:
@@ -13,7 +15,7 @@ def get_file_content(working_directory, file_path):
         if not os.path.isfile(target_dir):
             return f'Error: File not found or is not a regular file: "{file_path}"'
 
-        with open(target_dir, "r") as f:
+        with open(ta, "r") as f:
             file_content_string = f.read(MAX_CHARS)
             if f.read(1):
                 file_content_string += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
@@ -22,5 +24,19 @@ def get_file_content(working_directory, file_path):
     except Exception as e:
         return f"Error: {e}" 
 
-    
-    
+# This is so the Ai can call this function
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="...",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,       
+        properties={
+            "file_path": types.Schema( 
+                type=types.Type.STRING, 
+                description="Checks the file_path",    
+            ),
+        },
+        required=["file_path"],        
+    ),
+)
+   
